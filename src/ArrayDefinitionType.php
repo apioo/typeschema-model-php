@@ -6,7 +6,7 @@ namespace TypeSchema\Model;
 
 use PSX\Schema\Attribute\Description;
 
-#[Description('An ordered list of values where every item conforms to the same schema.')]
+#[Description('Represents an ordered list of elements where every item conforms to the same schema.')]
 class ArrayDefinitionType extends CollectionDefinitionType implements \JsonSerializable, \PSX\Record\RecordableInterface
 {
     protected ?string $type = 'array';

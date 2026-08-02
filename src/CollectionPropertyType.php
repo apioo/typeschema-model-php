@@ -8,13 +8,13 @@ use PSX\Schema\Attribute\DerivedType;
 use PSX\Schema\Attribute\Description;
 use PSX\Schema\Attribute\Discriminator;
 
-#[Description('Abstract base for properties that reference inline maps or arrays.')]
+#[Description('The abstract base type for properties that define inline collections (maps or arrays).')]
 #[Discriminator('type')]
 #[DerivedType(ArrayPropertyType::class, 'array')]
 #[DerivedType(MapPropertyType::class, 'map')]
 abstract class CollectionPropertyType extends PropertyType implements \JsonSerializable, \PSX\Record\RecordableInterface
 {
-    #[Description('The schema definition for the items contained in this property\'s collection.')]
+    #[Description('The schema definition for the items contained within this collection property.')]
     protected ?PropertyType $schema = null;
     #[Description('The collection type identifier.')]
     protected ?string $type = null;

@@ -8,18 +8,18 @@ use PSX\Schema\Attribute\DerivedType;
 use PSX\Schema\Attribute\Description;
 use PSX\Schema\Attribute\Discriminator;
 
-#[Description('The base abstract type for all schema definitions. It provides metadata common to all types such as descriptions and deprecation status.')]
+#[Description('The abstract base type for all schema definitions. It provides common metadata such as descriptions and deprecation status.')]
 #[Discriminator('type')]
 #[DerivedType(ArrayDefinitionType::class, 'array')]
 #[DerivedType(MapDefinitionType::class, 'map')]
 #[DerivedType(StructDefinitionType::class, 'struct')]
 abstract class DefinitionType implements \JsonSerializable, \PSX\Record\RecordableInterface
 {
-    #[Description('Indicates if this type is legacy and should no longer be used in new implementations.')]
+    #[Description('Indicates whether this type is deprecated and should not be used in new implementations.')]
     protected ?bool $deprecated = null;
-    #[Description('A brief explanation of the purpose and usage of this type.')]
+    #[Description('A brief explanation of the purpose and usage of this definition.')]
     protected ?string $description = null;
-    #[Description('The discriminator value used to identify the specific definition subclass.')]
+    #[Description('The discriminator value used to identify the specific definition type.')]
     protected ?string $type = null;
     public function setDeprecated(?bool $deprecated): void
     {

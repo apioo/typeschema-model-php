@@ -6,12 +6,12 @@ namespace TypeSchema\Model;
 
 use PSX\Schema\Attribute\Description;
 
-#[Description('Represents a sequence of characters, optionally following a specific format.')]
+#[Description('Represents a sequence of characters, with optional formatting rules.')]
 class StringPropertyType extends ScalarPropertyType implements \JsonSerializable, \PSX\Record\RecordableInterface
 {
-    #[Description('The value to be used if the property is not explicitly provided.')]
+    #[Description('The default string value to use if the property is omitted.')]
     protected ?string $default = null;
-    #[Description('Provides specialized context for the string (e.g., \'date-time\').')]
+    #[Description('Specifies a semantic format or hint for the string value (e.g., \'date-time\', \'email\', \'uri\').')]
     protected ?string $format = null;
     protected ?string $type = 'string';
     public function setDefault(?string $default): void

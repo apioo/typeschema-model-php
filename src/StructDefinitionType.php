@@ -6,24 +6,24 @@ namespace TypeSchema\Model;
 
 use PSX\Schema\Attribute\Description;
 
-#[Description('Represents a fixed-structure object (class/record). It supports inheritance and explicit property definitions.')]
+#[Description('Represents an object with a fixed set of properties (such as a class or record). Supports inheritance and explicit property typing.')]
 class StructDefinitionType extends DefinitionType implements \JsonSerializable, \PSX\Record\RecordableInterface
 {
-    #[Description('If true, this struct acts as an abstract template and cannot be instantiated directly.')]
+    #[Description('When set to true, marks this struct as an abstract base type that cannot be instantiated directly.')]
     protected ?bool $base = null;
-    #[Description('The property name used to distinguish between different implementations of a base struct.')]
+    #[Description('The property name used to determine the concrete subclass during deserialization.')]
     protected ?string $discriminator = null;
     /**
      * @var \PSX\Record\Record<string>|null
      */
-    #[Description('Maps discriminator values to their concrete definition names for polymorphic handling.')]
+    #[Description('Maps discriminator field values to their corresponding definition names to support polymorphism.')]
     protected ?\PSX\Record\Record $mapping = null;
-    #[Description('A reference to another struct from which this struct inherits properties.')]
+    #[Description('A reference to another struct definition from which this struct inherits properties.')]
     protected ?ReferencePropertyType $parent = null;
     /**
      * @var \PSX\Record\Record<PropertyType>|null
      */
-    #[Description('A map of property names to their respective types defining the structure of the object.')]
+    #[Description('A map of property names to their respective schema definitions.')]
     protected ?\PSX\Record\Record $properties = null;
     protected ?string $type = 'struct';
     public function setBase(?bool $base): void

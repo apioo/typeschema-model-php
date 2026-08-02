@@ -8,7 +8,7 @@ use PSX\Schema\Attribute\DerivedType;
 use PSX\Schema\Attribute\Description;
 use PSX\Schema\Attribute\Discriminator;
 
-#[Description('The base abstract type for all property definitions within a struct or collection.')]
+#[Description('The abstract base type for all property definitions within a struct or collection.')]
 #[Discriminator('type')]
 #[DerivedType(AnyPropertyType::class, 'any')]
 #[DerivedType(ArrayPropertyType::class, 'array')]
@@ -21,13 +21,13 @@ use PSX\Schema\Attribute\Discriminator;
 #[DerivedType(StringPropertyType::class, 'string')]
 abstract class PropertyType implements \JsonSerializable, \PSX\Record\RecordableInterface
 {
-    #[Description('Flags the property as obsolete.')]
+    #[Description('Indicates whether this property is deprecated and should no longer be used.')]
     protected ?bool $deprecated = null;
-    #[Description('Documentation for the specific property.')]
+    #[Description('Documentation explaining the purpose and usage of this property.')]
     protected ?string $description = null;
-    #[Description('Indicates whether the value can be null.')]
+    #[Description('Indicates whether this property accepts a null value.')]
     protected ?bool $nullable = null;
-    #[Description('The discriminator value used to identify the specific property subclass.')]
+    #[Description('The discriminator value used to identify the specific property type.')]
     protected ?string $type = null;
     public function setDeprecated(?bool $deprecated): void
     {

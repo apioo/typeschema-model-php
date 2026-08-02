@@ -6,7 +6,7 @@ namespace TypeSchema\Model;
 
 use PSX\Schema\Attribute\Description;
 
-#[Description('A property containing a map of dynamic keys to a consistent value type.')]
+#[Description('Represents a property containing a key-value map where all values share the same schema.')]
 class MapPropertyType extends CollectionPropertyType implements \JsonSerializable, \PSX\Record\RecordableInterface
 {
     protected ?string $type = 'map';

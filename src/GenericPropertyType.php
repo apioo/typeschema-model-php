@@ -6,10 +6,10 @@ namespace TypeSchema\Model;
 
 use PSX\Schema\Attribute\Description;
 
-#[Description('A placeholder for a type that will be specified at runtime or through template arguments.')]
+#[Description('Represents a generic placeholder type that is resolved at runtime or via template arguments.')]
 class GenericPropertyType extends PropertyType implements \JsonSerializable, \PSX\Record\RecordableInterface
 {
-    #[Description('The identifier for the generic (e.g., \'T\'). This is matched against template keys in a Reference.')]
+    #[Description('The generic parameter name (e.g., \'T\'), which is bound via the template map in a reference.')]
     protected ?string $name = null;
     protected ?string $type = 'generic';
     public function setName(?string $name): void

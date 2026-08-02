@@ -6,15 +6,15 @@ namespace TypeSchema\Model;
 
 use PSX\Schema\Attribute\Description;
 
-#[Description('A reference to a defined type in the global \'definitions\' map.')]
+#[Description('Represents a reference to a type defined in the global definitions dictionary.')]
 class ReferencePropertyType extends PropertyType implements \JsonSerializable, \PSX\Record\RecordableInterface
 {
-    #[Description('The name of the definition this property points to.')]
+    #[Description('The key of the target definition in the definitions map.')]
     protected ?string $target = null;
     /**
      * @var \PSX\Record\Record<string>|null
      */
-    #[Description('Maps generic names in the target type to concrete definition names.')]
+    #[Description('Binds generic parameter names in the target definition to concrete definition names.')]
     protected ?\PSX\Record\Record $template = null;
     protected ?string $type = 'reference';
     public function setTarget(?string $target): void

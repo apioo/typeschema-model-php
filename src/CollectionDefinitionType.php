@@ -8,15 +8,15 @@ use PSX\Schema\Attribute\DerivedType;
 use PSX\Schema\Attribute\Description;
 use PSX\Schema\Attribute\Discriminator;
 
-#[Description('Abstract base for definitions that hold multiple values of a single type, such as arrays or maps.')]
+#[Description('The abstract base type for collection definitions that contain multiple elements of a uniform type.')]
 #[Discriminator('type')]
 #[DerivedType(ArrayDefinitionType::class, 'array')]
 #[DerivedType(MapDefinitionType::class, 'map')]
 abstract class CollectionDefinitionType extends DefinitionType implements \JsonSerializable, \PSX\Record\RecordableInterface
 {
-    #[Description('The type of the elements or values contained within the collection.')]
+    #[Description('The schema definition for the elements or values contained in this collection.')]
     protected ?PropertyType $schema = null;
-    #[Description('The type of collection (e.g., \'map\' or \'array\').')]
+    #[Description('The collection type identifier (e.g., \'map\' or \'array\').')]
     protected ?string $type = null;
     public function setSchema(?PropertyType $schema): void
     {

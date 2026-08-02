@@ -8,7 +8,7 @@ use PSX\Schema\Attribute\DerivedType;
 use PSX\Schema\Attribute\Description;
 use PSX\Schema\Attribute\Discriminator;
 
-#[Description('Abstract base for simple value types like strings, numbers, and booleans.')]
+#[Description('The abstract base type for simple scalar value properties (strings, integers, numbers, booleans).')]
 #[Discriminator('type')]
 #[DerivedType(BooleanPropertyType::class, 'boolean')]
 #[DerivedType(IntegerPropertyType::class, 'integer')]

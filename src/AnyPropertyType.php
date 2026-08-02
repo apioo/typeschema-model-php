@@ -6,7 +6,7 @@ namespace TypeSchema\Model;
 
 use PSX\Schema\Attribute\Description;
 
-#[Description('A wildcard property that accepts any valid JSON value (object, array, string, etc.).')]
+#[Description('Represents a wildcard property that accepts any valid JSON value (object, array, string, number, boolean, or null).')]
 class AnyPropertyType extends PropertyType implements \JsonSerializable, \PSX\Record\RecordableInterface
 {
     protected ?string $type = 'any';

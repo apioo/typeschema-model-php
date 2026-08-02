@@ -6,20 +6,20 @@ namespace TypeSchema\Model;
 
 use PSX\Schema\Attribute\Description;
 
-#[Description('The root object of a TypeSchema document containing imports, definitions, and the entry point.')]
+#[Description('The root document object containing namespace imports, type definitions, and the root entry point.')]
 class TypeSchema implements \JsonSerializable, \PSX\Record\RecordableInterface
 {
     /**
      * @var \PSX\Record\Record<DefinitionType>|null
      */
-    #[Description('A dictionary of all types available within this schema document.')]
+    #[Description('A dictionary mapping definition names to their respective schema definitions.')]
     protected ?\PSX\Record\Record $definitions = null;
     /**
      * @var \PSX\Record\Record<string>|null
      */
-    #[Description('External TypeSchema documents to include, keyed by an alias namespace.')]
+    #[Description('Maps namespace aliases to external TypeSchema document locations.')]
     protected ?\PSX\Record\Record $import = null;
-    #[Description('The main entry-point definition for the schema.')]
+    #[Description('The name of the primary entry-point definition for this schema.')]
     protected ?string $root = null;
     /**
      * @param \PSX\Record\Record<DefinitionType>|null $definitions
