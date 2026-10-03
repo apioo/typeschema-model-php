@@ -9,7 +9,17 @@ use PSX\Schema\Attribute\Description;
 #[Description('Represents a whole number without fractional components.')]
 class IntegerPropertyType extends ScalarPropertyType implements \JsonSerializable, \PSX\Record\RecordableInterface
 {
+    #[Description('The default integer value to use if the property is omitted.')]
+    protected ?int $default = null;
     protected ?string $type = 'integer';
+    public function setDefault(?int $default): void
+    {
+        $this->default = $default;
+    }
+    public function getDefault(): ?int
+    {
+        return $this->default;
+    }
     public function setType(?string $type): void
     {
         $this->type = $type;
@@ -25,6 +35,7 @@ class IntegerPropertyType extends ScalarPropertyType implements \JsonSerializabl
     {
         /** @var \PSX\Record\Record<mixed> $record */
         $record = parent::toRecord();
+        $record->put('default', $this->default);
         $record->put('type', $this->type);
         return $record;
     }

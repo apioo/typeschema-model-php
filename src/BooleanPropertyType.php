@@ -9,7 +9,17 @@ use PSX\Schema\Attribute\Description;
 #[Description('Represents a boolean true or false value.')]
 class BooleanPropertyType extends ScalarPropertyType implements \JsonSerializable, \PSX\Record\RecordableInterface
 {
+    #[Description('The default boolean value to use if the property is omitted.')]
+    protected ?bool $default = null;
     protected ?string $type = 'boolean';
+    public function setDefault(?bool $default): void
+    {
+        $this->default = $default;
+    }
+    public function getDefault(): ?bool
+    {
+        return $this->default;
+    }
     public function setType(?string $type): void
     {
         $this->type = $type;
@@ -25,6 +35,7 @@ class BooleanPropertyType extends ScalarPropertyType implements \JsonSerializabl
     {
         /** @var \PSX\Record\Record<mixed> $record */
         $record = parent::toRecord();
+        $record->put('default', $this->default);
         $record->put('type', $this->type);
         return $record;
     }
