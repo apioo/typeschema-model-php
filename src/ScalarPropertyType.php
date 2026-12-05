@@ -8,7 +8,7 @@ use PSX\Schema\Attribute\DerivedType;
 use PSX\Schema\Attribute\Description;
 use PSX\Schema\Attribute\Discriminator;
 
-#[Description('Base scalar property type')]
+#[Description('The abstract base type for simple scalar value properties (strings, integers, numbers, booleans).')]
 #[Discriminator('type')]
 #[DerivedType(BooleanPropertyType::class, 'boolean')]
 #[DerivedType(IntegerPropertyType::class, 'integer')]
@@ -16,24 +16,27 @@ use PSX\Schema\Attribute\Discriminator;
 #[DerivedType(StringPropertyType::class, 'string')]
 abstract class ScalarPropertyType extends PropertyType implements \JsonSerializable, \PSX\Record\RecordableInterface
 {
-    #[Description('')]
+    #[Description('The specific scalar type name.')]
     protected ?string $type = null;
-    public function setType(?string $type) : void
+    public function setType(?string $type): void
     {
         $this->type = $type;
     }
-    public function getType() : ?string
+    public function getType(): ?string
     {
         return $this->type;
     }
-    public function toRecord() : \PSX\Record\RecordInterface
+    /**
+     * @return \PSX\Record\RecordInterface<mixed>
+     */
+    public function toRecord(): \PSX\Record\RecordInterface
     {
         /** @var \PSX\Record\Record<mixed> $record */
         $record = parent::toRecord();
         $record->put('type', $this->type);
         return $record;
     }
-    public function jsonSerialize() : object
+    public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();
     }

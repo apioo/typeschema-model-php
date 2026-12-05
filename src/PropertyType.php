@@ -8,7 +8,7 @@ use PSX\Schema\Attribute\DerivedType;
 use PSX\Schema\Attribute\Description;
 use PSX\Schema\Attribute\Discriminator;
 
-#[Description('Base property type')]
+#[Description('The abstract base type for all property definitions within a struct or collection.')]
 #[Discriminator('type')]
 #[DerivedType(AnyPropertyType::class, 'any')]
 #[DerivedType(ArrayPropertyType::class, 'array')]
@@ -21,47 +21,50 @@ use PSX\Schema\Attribute\Discriminator;
 #[DerivedType(StringPropertyType::class, 'string')]
 abstract class PropertyType implements \JsonSerializable, \PSX\Record\RecordableInterface
 {
-    #[Description('')]
+    #[Description('Indicates whether this property is deprecated and should no longer be used.')]
     protected ?bool $deprecated = null;
-    #[Description('')]
+    #[Description('Documentation explaining the purpose and usage of this property.')]
     protected ?string $description = null;
-    #[Description('')]
+    #[Description('Indicates whether this property accepts a null value.')]
     protected ?bool $nullable = null;
-    #[Description('')]
+    #[Description('The discriminator value used to identify the specific property type.')]
     protected ?string $type = null;
-    public function setDeprecated(?bool $deprecated) : void
+    public function setDeprecated(?bool $deprecated): void
     {
         $this->deprecated = $deprecated;
     }
-    public function getDeprecated() : ?bool
+    public function getDeprecated(): ?bool
     {
         return $this->deprecated;
     }
-    public function setDescription(?string $description) : void
+    public function setDescription(?string $description): void
     {
         $this->description = $description;
     }
-    public function getDescription() : ?string
+    public function getDescription(): ?string
     {
         return $this->description;
     }
-    public function setNullable(?bool $nullable) : void
+    public function setNullable(?bool $nullable): void
     {
         $this->nullable = $nullable;
     }
-    public function getNullable() : ?bool
+    public function getNullable(): ?bool
     {
         return $this->nullable;
     }
-    public function setType(?string $type) : void
+    public function setType(?string $type): void
     {
         $this->type = $type;
     }
-    public function getType() : ?string
+    public function getType(): ?string
     {
         return $this->type;
     }
-    public function toRecord() : \PSX\Record\RecordInterface
+    /**
+     * @return \PSX\Record\RecordInterface<mixed>
+     */
+    public function toRecord(): \PSX\Record\RecordInterface
     {
         /** @var \PSX\Record\Record<mixed> $record */
         $record = new \PSX\Record\Record();
@@ -71,7 +74,7 @@ abstract class PropertyType implements \JsonSerializable, \PSX\Record\Recordable
         $record->put('type', $this->type);
         return $record;
     }
-    public function jsonSerialize() : object
+    public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();
     }
